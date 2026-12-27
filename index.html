@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111315">
+<title>CutForge · Montaje</title>
+<link rel="stylesheet" href="native.css">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CutForge">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script defer src="./install.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="26" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true"><path d="M0 5h18L9 14H0zM0 18h9l9 9H0zM22 5h14L25 16l11 11H22L11 16z"/></svg>CutForge</div>
+  <div id="filename">UMBRA</div>
+  <div class="row">
+    <input type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" multiple id="file" hidden>
+    <button id="open"><span aria-hidden="true">＋</span> Abrir</button>
+    <button id="export" class="primary">Exportar <span aria-hidden="true">↗</span></button>
+  </div>
+</header>
+<main>
+ <section id="editor" aria-label="Monitor y línea de tiempo">
+   <div class="info"><span id="meta">Cargando motor</span><span id="source"></span></div>
+   <div id="monitor"><canvas id="screen" width="768" height="432" aria-label="Vista del montaje"></canvas>
+     <video controls playsinline id="proof" hidden></video>
+   </div>
+   <div class="transport">
+    <output id="time">00:00:00:00</output>
+    <div class="row"><button id="prev" aria-label="Cuadro anterior">❮</button>
+     <button id="play" aria-label="Reproducir montaje sin audio" title="Vista rápida sin audio">▶</button>
+     <button id="next" aria-label="Cuadro siguiente">❯</button></div>
+    <div class="numbers"><input type="number" id="goto" aria-label="Cuadro actual" min="0" value="0"><span id="total"> / 0</span></div>
+   </div>
+   <div id="rail"><canvas id="strip" width="1440" height="118"></canvas>
+     <input type="range" aria-label="Desplazamiento por cuadros" min="0" max="1" step="1" value="0" id="seek">
+   </div>
+   <div class="between toolbar">
+     <div class="row"><button id="undo" title="Deshacer" aria-label="Deshacer">↶</button><button id="redo" title="Rehacer" aria-label="Rehacer">↷</button><button id="png">PNG</button></div>
+     <button id="piece" title="Seleccionar el plano en el cabezal">Seleccionar plano</button>
+     <button id="split" class="accent">Cortar aquí</button>
+   </div>
+   <div class="between foot"><span id="status" role="status" aria-live="polite">Iniciando…</span><a id="save" hidden>Guardar video</a><button id="back" hidden>Volver</button></div>
+ </section>
+ <aside>
+   <nav aria-label="Herramientas">
+     <button data-tab="cut" aria-pressed="true">Corte</button><button data-tab="grade">Color</button><button data-tab="layer">Capas</button><button data-tab="agent">Agente</button>
+   </nav>
+   <div class="inspector">
+    <div id="selection">
+      <div class="between"><h2>Selección</h2><button id="all" class="link">Todo</button></div>
+      <div class="inout"><label>Desde<input id="start" type="number" value="0" min="0"></label>
+        <label>Hasta, incluido<input id="end" type="number" min="0" value="0"></label>
+        <button id="markIn">Marcar inicio</button><button id="markOut">Marcar final</button></div>
+    </div>
+    <section id="cut">
+      <div class="between"><h2>Montaje</h2><small id="length"></small></div>
+      <div class="grid">
+        <button data-op="trim">Conservar</button><button data-op="delete" class="danger">Eliminar</button>
+        <button data-op="duplicate">Duplicar</button><button data-op="reverse">Invertir</button>
+        <button data-op="freeze">Congelar</button><button id="swap">Sustituir cuadro</button>
+      </div>
+      <div class="grid"><select id="speed" aria-label="Velocidad"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <button data-op="speed">Cambiar ritmo</button></div>
+      <label class="inline">Cuadro de origen para sustituir<input type="number" min="0" id="replacement" value="0"></label>
+      <p>Los cortes se hacen antes del cuadro visible. Congelar mantiene el primer cuadro del rango.</p>
+    </section>
+    <section hidden id="grade">
+      <div class="between"><h2>Corrección</h2><button class="link" id="resetGrade">Restablecer</button></div>
+      <div id="sliders"></div>
+      <button id="colorApply" class="primary full">Aplicar a la selección</button>
+    </section>
+    <section hidden id="layer">
+      <h2>Texto y movimiento</h2>
+      <input id="title" type="text" maxlength="180" placeholder="Título del plano" aria-label="Texto">
+      <div class="grid"><label>Posición<select id="position"><option value=".83">Inferior</option><option value=".5">Centro</option><option value=".18">Superior</option></select></label>
+      <label>Color<input id="ink" type="color" value="#ffeed3"></label></div>
+      <button class="full" id="addText">Añadir título animado</button>
+      <div class="grid"><select id="shape" aria-label="Geometría"><option value="ring">Anillo</option><option value="prism">Prisma</option><option value="orb">Esfera</option></select><button id="addSpace">Añadir 3D</button></div>
+      <button id="zoom" class="full">Acercamiento suave · 112 %</button>
+    </section>
+    <section hidden id="agent">
+      <div class="between"><h2>Instrucciones JSON</h2><button class="link" id="example">Ejemplo</button></div>
+      <p>El plan sustituye la edición desde el material original. El final del rango queda fuera. Se puede deshacer.</p>
+      <textarea aria-label="Plan de edición JSON" rows="12" id="json" spellcheck="false">[]</textarea>
+      <button class="primary full" id="apply">Aplicar plan</button>
+      <div class="grid"><button id="recipe">Guardar JSON</button><button id="schema">Guía del agente</button></div>
+      <pre id="syntax" hidden></pre>
+      
+    </section>
+   </div>
+   <div class="tail"><span>RUST · WASM</span><button class="link" id="demo">Abrir demo</button></div>
+ </aside>
+</main>
+<script type="module" src="native.js"></script>
+</body>
+</html>
