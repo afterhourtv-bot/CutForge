@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "CutForge · Local Editor",
+  "description": "Edita video en el navegador o conecta el motor local para revisar planos, animar escenas 3D y trabajar con JSON.",
+  "version": "0.2.0",
+  "action": {
+    "default_title": "Abrir CutForge en una pestaña",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "app.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:7189/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'self' blob: http://127.0.0.1:7189; base-uri 'none'; form-action 'none'"
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

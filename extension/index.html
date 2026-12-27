@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CutForge · Motor local</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="30" viewBox="0 0 36 32" aria-hidden="true" fill="currentColor">
+        <path d="M0 5h18L9 14H0zM0 18h9l9 9H0zM22 5h14L25 16l11 11H22L11 16z"/>
+      </svg>
+      CutForge
+    </div>
+    <a href="native.html" class="native">Editor sin servidor ↗</a>
+    <span class="connection" id="connection" role="status">Sin conexión</span>
+    <form id="connect" autocomplete="off">
+      <label class="sr" for="token">Token del servidor local</label>
+      <input type="password" id="token" name="token" placeholder="Token de sesión local" required autocomplete="off" spellcheck="false">
+      <button type="submit" class="primary">Conectar</button>
+    </form>
+    <button id="disconnect" hidden>Desconectar</button>
+    <button id="health" title="Comprobar servidor local" data-action>Estado</button>
+  </header>
+  <main>
+    <aside class="source">
+      <section class="library">
+        <div class="title">
+          <h2>Archivos</h2>
+          <button id="list" data-action>Actualizar</button>
+        </div>
+        <input aria-label="Filtrar archivos" type="search" id="filter" placeholder="Buscar en el proyecto" autocomplete="off">
+        <div id="files" role="group" aria-label="Archivos de la carpeta local">
+          <p class="muted">Conecta el servidor para cargar la carpeta.</p>
+        </div>
+      </section>
+      <section>
+        <label for="path">Fuente o escena 3D</label>
+        <input id="path" type="text" placeholder="toma.mov" spellcheck="false" autocomplete="off">
+        <div class="pair">
+          <button id="inspect" data-action>Inspeccionar</button>
+          <button id="analyze" data-action>Analizar</button>
+        </div>
+        <label for="destination">Destino nuevo</label>
+        <input id="destination" type="text" placeholder="edit.json" spellcheck="false" autocomplete="off">
+        <div class="pair">
+          <button id="init" title="Crear un proyecto desde la fuente" data-action>Crear montaje</button>
+          <button id="scene" title="Generar una secuencia PNG en una carpeta nueva" data-action>Escena 3D</button>
+        </div>
+      </section>
+    </aside>
+    <article>
+      <section class="monitor">
+        <div class="project">
+          <label for="project">Proyecto</label>
+          <input type="text" id="project" spellcheck="false" value="edit.json" list="projects" autocomplete="off">
+          <datalist id="projects"></datalist>
+          <button id="validate" data-action>Validar</button>
+        </div>
+        <div id="viewer">
+          <img id="image" alt="Previsualización del montaje" hidden>
+          <div id="empty">
+            <svg width="106" height="94" viewBox="0 0 106 94" aria-hidden="true" fill="none" stroke="currentColor">
+              <path d="M1 25V10h16m72 0h16v15m0 44v15H89m-72 0H1V69"/>
+              <circle cx="53" cy="47" r="30"/>
+              <circle cx="53" cy="47" r="24" stroke-dasharray="1.5 5"/>
+              <path d="M53 5v14m0 56v14M10 47h15m56 0h15M46 47h14m-7-7v14"/>
+            </svg>
+            <h1 id="welcome">Conecta tu carpeta de trabajo</h1>
+            <div id="help">
+              <p>Desde el motor local, ejecuta</p>
+              <code>python3 -m cutforge serve --root ./myjob</code>
+              <p>Pega el token de esa sesión arriba.</p>
+            </div>
+          </div>
+          <div id="imageTag" hidden></div>
+        </div>
+        <div class="transport">
+          <output id="format">Sin validar</output>
+          <div class="steps">
+            <button id="back" aria-label="Fotograma anterior" title="Anterior" data-action>‹</button>
+            <input type="number" id="at" value="0" min="0" aria-label="Fotograma actual" step="1">
+            <button id="next" aria-label="Fotograma siguiente" title="Siguiente" data-action>›</button>
+          </div>
+          <div class="steps">
+            <button id="frame" data-action>Ver cuadro</button>
+            <button id="review" data-action>Revisar</button>
+          </div>
+        </div>
+      </section>
+      <section class="timeline">
+        <div class="title">
+          <h2>Montaje</h2>
+          <output id="duration">—</output>
+        </div>
+        <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="Posición en el montaje" disabled>
+        <div id="tracks" aria-label="Pistas de video y audio">
+          <p class="muted">Valida el proyecto para ver las pistas.</p>
+        </div>
+      </section>
+      <section class="export">
+        <label for="out">Salida</label>
+        <input id="out" type="text" spellcheck="false" value="movie.mp4" autocomplete="off">
+        <button id="render" class="primary" data-action>Renderizar</button>
+      </section>
+    </article>
+    <aside class="inspector">
+      <section class="commands">
+        <div class="switch" role="group" aria-label="Modo de edición">
+          <button id="editTab" aria-pressed="true">Edición</button>
+          <button id="jsonTab" aria-pressed="false">Comando JSON</button>
+        </div>
+        <form id="editForm" autocomplete="off">
+          <label for="ops">Operaciones JSON</label>
+          <textarea id="ops" rows="9" spellcheck="false">[
+  {
+    "op": "split",
+    "id": "v1",
+    "at": 30,
+    "right_id": "v2"
+  }
+]</textarea>
+          <label for="revision">Nueva versión</label>
+          <input id="revision" type="text" value="v2.json" spellcheck="false">
+          <button id="edit" type="submit" data-action>Guardar copia editada</button>
+        </form>
+        <form id="jsonForm" hidden>
+          <label for="payload">Solicitud al motor</label>
+          <textarea id="payload" rows="12" spellcheck="false">{
+  "command": "health"
+}</textarea>
+          <button id="run" type="submit" data-action>Ejecutar comando</button>
+        </form>
+      </section>
+      <section class="console">
+        <div class="title"><h2>Resultado</h2><button id="toJson" disabled>Reusar JSON</button></div>
+        <p id="status" role="status" aria-live="polite">En espera</p>
+        <pre id="response" tabindex="0" aria-label="Respuesta del motor"></pre>
+      </section>
+    </aside>
+  </main>
+  <footer><span>CutForge 0.1 · Motor local avanzado</span><span>127.0.0.1 · 7189</span></footer>
+</body>
+</html>

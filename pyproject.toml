@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutforge"
+version = "0.8.0.dev1"
+description = "Frame-based offline video editing and compositing for agents"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "opencv-python-headless>=4.8,<5", "Pillow>=10,<14"]
+
+[project.optional-dependencies]
+cinema = ["opencolorio>=2.5,<2.7","OpenEXR>=3.3,<4"]
+interchange = ["opentimelineio>=0.18,<0.19", "pyaaf2>=1.7,<2"]
+assist = ["OpenEXR>=3.3,<4", "pocketsphinx==5.0.4", "pyrnnoise==0.4.6"]
+frontier = ["onnx>=1.16,<2","cryptography>=43","c2pa-python==0.39.2"]
+mcp = ["mcp>=1.9,<2"]
+[project.scripts]
+cutforge = "cutforge.cli:main"
+[tool.setuptools]
+packages = ["cutforge"]
+[tool.setuptools.package-data]
+cutforge = ["*.cpp", "_native/*"]

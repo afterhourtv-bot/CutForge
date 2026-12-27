@@ -1,0 +1,9 @@
+[
+  {"name":"balance","op":"wheels","lift":{"hue":209,"strength":0.012},"gain":{"hue":35,"strength":0.04}},
+  {"name":"toe","op":"log_wheels","shadows":{"master":-0.16},"highlights":{"master":0.05}},
+  {"name":"density","op":"curves","master":[[0,0],[0.15,0.145],[0.42,0.445],[0.85,0.9],[1,1]]},
+  {"name":"copper","op":"grade","qualifier":{"hue":32,"width":36,"feather":14,"saturation":[0.16,1],"luma":[0.22,0.9],"softness":0.06},"saturation":1.12},
+  {"name":"stock","op":"halation","threshold":0.5,"radius":10,"amount":0.31},
+  {"name":"lens","op":"bloom","threshold":0.55,"radius":11,"amount":0.2},
+  {"name":"texture","op":"grain","amount":0.004,"size":1.2,"seed":12}
+]

@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frames": 240,
+  "assets": {
+    "A": "detail",
+    "B": "tide",
+    "C": "wide",
+    "foley_cavern": "foley-cavern.wav",
+    "foley_fracture": "foley-fracture.wav",
+    "foley_tide": "foley-tide.wav",
+    "foley_vacuum": "foley-vacuum.wav",
+    "foley_impact": "foley-impact.wav"
+  },
+  "layers": [
+    {
+      "id": "mineral",
+      "source": "A",
+      "start": 0,
+      "duration": 72,
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "ease": "smooth",
+      "effects": [
+        {
+          "op": "grade",
+          "contrast": 1.04,
+          "saturation": 0.94,
+          "shadows": 0.013,
+          "warmth": -0.025,
+          "highlights": -0.015
+        }
+      ]
+    },
+    {
+      "id": "undertow",
+      "source": "B",
+      "start": 72,
+      "duration": 48,
+      "effects": [
+        {
+          "op": "grade",
+          "contrast": 1.03,
+          "saturation": 0.94,
+          "shadows": 0.013,
+          "warmth": 0.015
+        }
+      ]
+    },
+    {
+      "id": "eclipse",
+      "source": "C",
+      "start": 120,
+      "duration": 120,
+      "opacity": [
+        [
+          0,
+          1
+        ],
+        [
+          95,
+          1
+        ],
+        [
+          118,
+          0
+        ]
+      ],
+      "ease": "smooth",
+      "effects": [
+        {
+          "op": "grade",
+          "contrast": 1.04,
+          "saturation": 0.94,
+          "shadows": 0.013,
+          "exposure": [
+            [
+              0,
+              0.23
+            ],
+            [
+              10,
+              0
+            ]
+          ]
+        },
+        {
+          "op": "grade",
+          "gain": [
+            [
+              0,
+              1
+            ],
+            [
+              48,
+              1
+            ],
+            [
+              72,
+              0.38
+            ]
+          ],
+          "mask": {
+            "shape": "ellipse",
+            "x": 0.5,
+            "y": 0.883,
+            "width": 0.29,
+            "height": 0.145,
+            "feather": 0.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "text": "UMBRA",
+      "start": 168,
+      "duration": 70,
+      "size": 39,
+      "tracking": 19,
+      "color": "#f7e4cc",
+      "x": 0.5,
+      "y": 0.883,
+      "scale": [
+        [
+          0,
+          0.96
+        ],
+        [
+          69,
+          1.055
+        ]
+      ],
+      "ease": "smooth",
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          52,
+          1
+        ],
+        [
+          69,
+          0
+        ]
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "name": "balance",
+      "op": "wheels",
+      "lift": {
+        "hue": 209,
+        "strength": 0.012
+      },
+      "gain": {
+        "hue": 35,
+        "strength": 0.04
+      }
+    },
+    {
+      "name": "toe",
+      "op": "log_wheels",
+      "shadows": {
+        "master": -0.16
+      },
+      "highlights": {
+        "master": 0.05
+      }
+    },
+    {
+      "name": "density",
+      "op": "curves",
+      "master": [
+        [
+          0,
+          0
+        ],
+        [
+          0.15,
+          0.145
+        ],
+        [
+          0.42,
+          0.445
+        ],
+        [
+          0.85,
+          0.9
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "copper",
+      "op": "grade",
+      "qualifier": {
+        "hue": 32,
+        "width": 36,
+        "feather": 14,
+        "saturation": [
+          0.16,
+          1
+        ],
+        "luma": [
+          0.22,
+          0.9
+        ],
+        "softness": 0.06
+      },
+      "saturation": 1.12
+    },
+    {
+      "name": "stock",
+      "op": "halation",
+      "threshold": 0.5,
+      "radius": 10,
+      "amount": 0.31
+    },
+    {
+      "name": "lens",
+      "op": "bloom",
+      "threshold": 0.55,
+      "radius": 11,
+      "amount": 0.2
+    },
+    {
+      "name": "texture",
+      "op": "grain",
+      "amount": 0.004,
+      "size": 1.2,
+      "seed": 12
+    },
+    {
+      "name": "headroom",
+      "op": "curves",
+      "master": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.75,
+          0.74
+        ],
+        [
+          1,
+          0.915
+        ],
+        [
+          1.6,
+          0.97
+        ],
+        [
+          4,
+          0.992
+        ]
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "id": "cavern",
+      "source": "foley_cavern",
+      "role": "bed",
+      "start": 0,
+      "duration": 238,
+      "gain_db": -9,
+      "fade_in": 9,
+      "fade_out": 47,
+      "gain_keys": [
+        [
+          0,
+          -3
+        ],
+        [
+          36,
+          0
+        ],
+        [
+          67,
+          2
+        ],
+        [
+          87,
+          -3
+        ],
+        [
+          108,
+          -4
+        ],
+        [
+          119,
+          -14
+        ],
+        [
+          129,
+          2
+        ],
+        [
+          184,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "fracture",
+      "source": "foley_fracture",
+      "role": "fx",
+      "start": 0,
+      "duration": 100,
+      "gain_db": -5,
+      "fade_in": 2,
+      "fade_out": 17,
+      "gain_keys": []
+    },
+    {
+      "id": "tide",
+      "source": "foley_tide",
+      "role": "fx",
+      "start": 48,
+      "duration": 120,
+      "gain_db": -5,
+      "fade_in": 6,
+      "fade_out": 28,
+      "gain_keys": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          71,
+          -12
+        ]
+      ]
+    },
+    {
+      "id": "vacuum",
+      "source": "foley_vacuum",
+      "role": "fx",
+      "start": 74,
+      "duration": 44,
+      "gain_db": -4,
+      "fade_in": 3,
+      "fade_out": 1,
+      "gain_keys": []
+    },
+    {
+      "id": "impact",
+      "source": "foley_impact",
+      "role": "fx",
+      "start": 120,
+      "duration": 118,
+      "gain_db": 0,
+      "fade_in": 0,
+      "fade_out": 36,
+      "gain_keys": []
+    }
+  ],
+  "mix": {
+    "preset": "broadcast"
+  },
+  "scopes": true,
+  "timecode": "01:00:00:00"
+}
